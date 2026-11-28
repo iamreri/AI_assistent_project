@@ -34,7 +34,53 @@ RAG-ассистент, который отвечает на вопросы ст
 - `chat.py` — интерактивный чат для общения с ассистентом;
 - `run_benchmark.py` — скрипт автотестирования.
 
-## Как запустить
-1. Установить зависимости:
-   ```bash
-   pip install chromadb sentence-transformers openai python-dotenv httpx requests pandas
+### 🚀 Как запустить ИИ-ассистента на новом компьютере (Инструкция для проверяющих)
+
+Если вы хотите протестировать нашего ассистента (например, в рамках Peer Review), выполните следующие шаги. Вам понадобится установленный Python 3.10+ и доступ в интернет.
+
+**1. Скачайте проект и перейдите в папку**
+```bash
+git clone https://github.com/iamreri/AI_assistent_project.git
+cd AI_assistent_project
+```
+*(Если Git не установлен, просто скачайте ZIP-архив с GitHub, распакуйте его и откройте терминал в этой папке).*
+
+**2. Создайте виртуальное окружение и установите зависимости**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate  # Для Windows используйте: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+**3. Настройте API-ключ (GigaChat)**
+Для генерации ответов используется нейросеть GigaChat. 
+Создайте в корне проекта файл с названием `.env` и вставьте в него ваш ключ (если у вас нет ключа, запросите его у авторов проекта):
+```env
+GIGACHAT_API_KEY="MDFhMTRmZGMtMmQ5ZS03NWEzLWE0ZTAtNWNhOTg4NGRlNjhjOjMwZTJjOWQyLTY3OWQtNDRhYS05ZTVlLTdhNzFhZTU4NjAwMA=="
+GIGACHAT_BASE_URL="https://api.giga.chat/v1"
+```
+
+**4. Соберите базу знаний (Индексация)**
+Так как векторная база данных (ChromaDB) не хранится в Git из-за размера, ее нужно собрать заново. Выполните эти две команды по очереди:
+```bash
+# Нарезаем документы на чанки
+python scripts/prepare_data.py
+
+# Загружаем чанки в базу (займет 1-2 минуты)
+python -c "from src.rag.pipeline import RAGPipeline; rag = RAGPipeline(); rag.index_data()"
+```
+
+**5. Запустите ассистента (Режим чата)**
+```bash
+python chat.py
+```
+- Введите свой вопрос (например: *"Какие условия для получения повышенной стипендии?"*) и нажмите `Enter`.
+- Ассистент выведет ответ и укажет документы-источники.
+- Чтобы выйти из чата, введите `выход` (или `exit`).
+
+**6. Запуск тестирования (Benchmark)**
+Если вы хотите прогнать нашего ассистента через наш benchmark из 100 вопросов:
+```bash
+python run_benchmark.py
+```
+Результаты сохранятся в файл `benchmark_results.csv`.

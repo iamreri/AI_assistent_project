@@ -54,9 +54,9 @@ pip install -r requirements.txt
 
 **3. Настройте API-ключ (GigaChat)**
 Для генерации ответов используется нейросеть GigaChat. 
-Создайте в корне проекта файл с названием `.env` и вставьте в него ваш ключ (если у вас нет ключа, запросите его у авторов проекта):
+Создайте в корне проекта файл с названием `.env` и вставьте в него ваш ключ (если у вас нет ключа, запросите его у авторов проекта): НАПИСАТЬ КАК ПОЛУЧИТЬ КЛЮЧ
 ```env
-GIGACHAT_API_KEY="MDFhMTRmZGMtMmQ5ZS03NWEzLWE0ZTAtNWNhOTg4NGRlNjhjOjMwZTJjOWQyLTY3OWQtNDRhYS05ZTVlLTdhNzFhZTU4NjAwMA=="
+GIGACHAT_API_KEY=""
 GIGACHAT_BASE_URL="https://api.giga.chat/v1"
 ```
 
